@@ -1,0 +1,3 @@
+/* Arquivo-fonte opcional para recompilar o Tailwind após alterar classes. */
+@import "tailwindcss";
+@source "./index.html";

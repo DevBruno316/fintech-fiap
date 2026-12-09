@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech | Movimentações financeiras</title>
+    <!-- Tailwind compilado localmente: não depende de internet ou JavaScript. -->
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+    <div class="min-h-screen lg:flex">
+        <!-- Menu: somente Movimentações está disponível neste protótipo. -->
+        <aside class="sidebar bg-white border-b border-slate-200 p-5 lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:p-6">
+            <div class="flex items-center gap-3 mb-6 lg:mb-10">
+                <span class="brand-icon flex items-center justify-center rounded-xl" aria-hidden="true">F</span>
+                <div>
+                    <p class="text-xl font-bold">Fintech</p>
+                    <p class="text-xs text-slate-500">Controle financeiro</p>
+                </div>
+            </div>
+            <nav aria-label="Menu principal">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">Menu principal</p>
+                <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1">
+                    <li><span class="nav-item" aria-disabled="true">Dashboard</span></li>
+                    <li><a class="nav-item nav-active" href="#movimentacoes" aria-current="page">Movimentações</a></li>
+                    <li><span class="nav-item" aria-disabled="true">Categorias</span></li>
+                    <li><span class="nav-item" aria-disabled="true">Investimentos</span></li>
+                </ul>
+            </nav>
+            <p class="hidden lg:block mt-10 text-xs text-slate-500 leading-relaxed">Projeto acadêmico<br>FIAP · ADS</p>
+        </aside>
+
+        <main id="movimentacoes" class="min-w-0 flex-1 px-4 py-6 sm:px-8 lg:py-10">
+            <div class="mx-auto max-w-6xl">
+                <!-- Cabeçalho da página -->
+                <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
+                    <div>
+                        <p class="eyebrow text-xs font-semibold uppercase tracking-wide mb-2">Movimentações financeiras</p>
+                        <h1 class="text-2xl sm:text-3xl font-bold">Resumo Financeiro</h1>
+                        <p class="text-sm text-slate-500 mt-2">Acompanhe suas receitas, despesas e saldo em um só lugar.</p>
+                    </div>
+                    <button class="primary-button rounded-lg px-4 py-3 text-sm font-semibold" type="button" disabled title="Disponível em uma futura etapa do projeto">+ Nova movimentação</button>
+                </header>
+
+                <!-- Cards: saldo = receitas - despesas, com dados fictícios. -->
+                <section aria-labelledby="resumo-titulo">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h2 id="resumo-titulo" class="text-sm font-semibold">Visão geral</h2>
+                        <p class="text-xs text-slate-500">Dezembro de 2026</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <article class="summary-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                            <p class="text-sm text-slate-500">Saldo atual</p>
+                            <p class="balance text-2xl font-bold mt-2">R$ 3.330,10</p>
+                            <p class="text-xs text-slate-500 mt-3">Receitas menos despesas</p>
+                        </article>
+                        <article class="summary-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                            <p class="text-sm text-slate-500">Total de receitas</p>
+                            <p class="income text-2xl font-bold mt-2">R$ 4.850,00</p>
+                            <p class="text-xs text-slate-500 mt-3">2 entradas no período</p>
+                        </article>
+                        <article class="summary-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                            <p class="text-sm text-slate-500">Total de despesas</p>
+                            <p class="expense text-2xl font-bold mt-2">R$ 1.519,90</p>
+                            <p class="text-xs text-slate-500 mt-3">3 saídas no período</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Histórico: no celular, data e categoria aparecem abaixo da descrição. -->
+                <section class="mt-8 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" aria-labelledby="historico-titulo">
+                    <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 id="historico-titulo" class="text-lg font-bold">Histórico de movimentações</h2>
+                            <p class="text-sm text-slate-500 mt-1">Confira as últimas entradas e saídas.</p>
+                        </div>
+                        <span class="text-xs font-medium text-slate-600 bg-slate-100 rounded-full px-3 py-1">5 registros</span>
+                    </div>
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-600">
+                            <tr>
+                                <th scope="col" class="px-4 py-3 sm:px-5 font-semibold">Descrição</th>
+                                <th scope="col" class="hidden md:table-cell px-3 py-3 font-semibold">Data</th>
+                                <th scope="col" class="hidden md:table-cell px-3 py-3 font-semibold">Categoria</th>
+                                <th scope="col" class="hidden md:table-cell px-3 py-3 font-semibold">Tipo</th>
+                                <th scope="col" class="px-4 py-3 sm:px-5 text-right font-semibold">Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-4 py-4 sm:px-5"><p class="font-medium">Salário</p><p class="md:hidden text-xs text-slate-500 mt-1">09/12 · Renda · Entrada</p></td>
+                                <td class="hidden md:table-cell px-3 py-4 whitespace-nowrap">09/12/2026</td>
+                                <td class="hidden md:table-cell px-3 py-4">Renda</td>
+                                <td class="hidden md:table-cell px-3 py-4"><span class="type-tag type-income">Entrada</span></td>
+                                <td class="px-4 py-4 sm:px-5 text-right whitespace-nowrap font-semibold income">+ R$ 4.500,00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4 sm:px-5"><p class="font-medium">Supermercado</p><p class="md:hidden text-xs text-slate-500 mt-1">08/12 · Alimentação · Saída</p></td>
+                                <td class="hidden md:table-cell px-3 py-4 whitespace-nowrap">08/12/2026</td>
+                                <td class="hidden md:table-cell px-3 py-4">Alimentação</td>
+                                <td class="hidden md:table-cell px-3 py-4"><span class="type-tag type-expense">Saída</span></td>
+                                <td class="px-4 py-4 sm:px-5 text-right whitespace-nowrap font-semibold expense">- R$ 230,00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4 sm:px-5"><p class="font-medium">Trabalho extra</p><p class="md:hidden text-xs text-slate-500 mt-1">05/12 · Renda extra · Entrada</p></td>
+                                <td class="hidden md:table-cell px-3 py-4 whitespace-nowrap">05/12/2026</td>
+                                <td class="hidden md:table-cell px-3 py-4">Renda extra</td>
+                                <td class="hidden md:table-cell px-3 py-4"><span class="type-tag type-income">Entrada</span></td>
+                                <td class="px-4 py-4 sm:px-5 text-right whitespace-nowrap font-semibold income">+ R$ 350,00</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4 sm:px-5"><p class="font-medium">Internet</p><p class="md:hidden text-xs text-slate-500 mt-1">03/12 · Serviços · Saída</p></td>
+                                <td class="hidden md:table-cell px-3 py-4 whitespace-nowrap">03/12/2026</td>
+                                <td class="hidden md:table-cell px-3 py-4">Serviços</td>
+                                <td class="hidden md:table-cell px-3 py-4"><span class="type-tag type-expense">Saída</span></td>
+                                <td class="px-4 py-4 sm:px-5 text-right whitespace-nowrap font-semibold expense">- R$ 89,90</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-4 sm:px-5"><p class="font-medium">Aluguel</p><p class="md:hidden text-xs text-slate-500 mt-1">01/12 · Moradia · Saída</p></td>
+                                <td class="hidden md:table-cell px-3 py-4 whitespace-nowrap">01/12/2026</td>
+                                <td class="hidden md:table-cell px-3 py-4">Moradia</td>
+                                <td class="hidden md:table-cell px-3 py-4"><span class="type-tag type-expense">Saída</span></td>
+                                <td class="px-4 py-4 sm:px-5 text-right whitespace-nowrap font-semibold expense">- R$ 1.200,00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                <footer class="mt-6 text-xs text-slate-500 leading-relaxed">
+                    Protótipo acadêmico · Dados fictícios para demonstração. O cadastro de movimentações e os demais menus serão implementados em etapas futuras.
+                </footer>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* Identidade visual e componentes específicos da Fintech.
+   O layout responsivo e os utilitários estão no arquivo tailwind.css. */
+:root {
+    --azul: #2f80ed;
+    --azul-texto: #1e60bd;
+    --verde: #18794e;
+    --vermelho: #c43e46;
+    --fundo: #f5f7fa;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: #333333;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background-color: var(--azul);
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.nav-item {
+    display: block;
+    padding: 11px 9px;
+    border-radius: 8px;
+    color: #475569;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.nav-active {
+    background-color: #eaf2ff;
+    color: var(--azul-texto);
+    font-weight: 700;
+}
+
+.eyebrow, .balance { color: var(--azul-texto); }
+.income { color: var(--verde); }
+.expense { color: var(--vermelho); }
+
+.primary-button {
+    background-color: var(--azul-texto);
+    color: white;
+    align-self: flex-start;
+    white-space: nowrap;
+}
+
+.primary-button:disabled { cursor: not-allowed; opacity: 0.85; }
+
+.summary-card { border-top: 3px solid #d9e5f4; }
+.summary-card:nth-child(1) { border-top-color: var(--azul); }
+.summary-card:nth-child(2) { border-top-color: #27ae60; }
+.summary-card:nth-child(3) { border-top-color: #eb5757; }
+
+.type-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.type-income { background-color: #e7f6ed; color: var(--verde); }
+.type-expense { background-color: #fff0f0; color: var(--vermelho); }
+
+tbody tr:hover { background-color: #f8fafc; }
+
+.nav-item:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+/* Ajustes complementares para celulares muito estreitos. */
+@media (max-width: 359px) {
+    .nav-item { font-size: 13px; padding-inline: 6px; }
+    td, th { font-size: 12px; }
+    td:last-child, th:last-child { padding-left: 4px; }
+}
